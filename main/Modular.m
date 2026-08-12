@@ -280,7 +280,7 @@ intrinsic CreateModularCurveRec(G::GrpMat, H::GrpMat) -> Rec
     if gl2level eq 1 then
         X`is_unentangled:=true;
     else
-        X`is_unentangled:= #G eq prod([ GL2Order( GL2Project(G,p^Valuation(N,p)) ) : p in PrimeDivisors(N) ]);
+        X`is_unentangled:= #G eq &*([ GL2Order( GL2Project(G,p^Valuation(N,p)) ) : p in PrimeDivisors(N) ] cat [1]);
     end if;
 
     // We now compute the number field K_G and some related quantities.
